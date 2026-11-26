@@ -1,0 +1,401 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Hardened Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn() && isEmailVerified() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidLeadStatus(status) {
+      return status in [
+        '1 - To Audit',
+        '2 - Ready to Pitch',
+        '3 - Pitched (Day 1)',
+        '4 - Follow-Up Sent',
+        '5 - Replied / Interested',
+        '6 - Call Booked',
+        '7 - Proposal / Invoice Sent',
+        '8 - Closed Won',
+        '9 - Closed Lost / No Reply'
+      ];
+    }
+
+    function isValidPaymentStatus(status) {
+      return status in ['Pending', 'Invoiced', 'Paid'];
+    }
+
+    function isValidPlatform(platform) {
+      return platform in ['Thinkific', 'Framer', 'Webflow', 'WordPress'];
+    }
+
+    function isValidHeroTheme(theme) {
+      return theme in ['clinical-slate', 'editorial-ivory', 'executive-navy', 'obsidian-gold'];
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && isBoundedString(data.displayName, 0, 120)
+        && isBoundedString(data.email, 0, 200)
+        && isBoundedString(data.photoURL, 0, 500)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll([
+          'ownerId', 'leadId', 'academyName', 'niche', 'coursePrice',
+          'thinkificUrl', 'mainSiteUrl', 'founderName', 'email', 'socialHandle',
+          'mainDesignFlaw', 'figmaLink', 'loomLink', 'status', 'firstSentDate',
+          'followUpCount', 'nextActionDate', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'leadId', 'academyName', 'niche', 'coursePrice',
+          'thinkificUrl', 'mainSiteUrl', 'founderName', 'email', 'socialHandle',
+          'mainDesignFlaw', 'figmaLink', 'loomLink', 'status', 'firstSentDate',
+          'followUpCount', 'nextActionDate', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.leadId)
+        && data.leadId.size() <= 64
+        && isBoundedString(data.academyName, 1, 240)
+        && isBoundedString(data.niche, 0, 160)
+        && (data.coursePrice is number) && data.coursePrice >= 0 && data.coursePrice <= 1000000
+        && isBoundedString(data.thinkificUrl, 0, 500)
+        && isBoundedString(data.mainSiteUrl, 0, 500)
+        && isBoundedString(data.founderName, 0, 160)
+        && isBoundedString(data.email, 0, 200)
+        && isBoundedString(data.socialHandle, 0, 200)
+        && isBoundedString(data.mainDesignFlaw, 0, 1000)
+        && isBoundedString(data.figmaLink, 0, 500)
+        && isBoundedString(data.loomLink, 0, 500)
+        && isValidLeadStatus(data.status)
+        && isBoundedString(data.firstSentDate, 0, 32)
+        && (data.followUpCount is number) && data.followUpCount >= 0 && data.followUpCount <= 100
+        && isBoundedString(data.nextActionDate, 0, 32)
+        && isBoundedString(data.notes, 0, 4000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDelivery(data) {
+      return data.keys().hasAll([
+          'ownerId', 'id', 'clientName', 'packageName', 'totalPrice',
+          'depositStatus', 'finalStatus', 'platform', 'checkoutTested',
+          'draftDueDate', 'launchDate', 'testimonialLink', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'id', 'clientName', 'packageName', 'totalPrice',
+          'depositStatus', 'finalStatus', 'platform', 'checkoutTested',
+          'draftDueDate', 'launchDate', 'testimonialLink', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.id)
+        && data.id.size() <= 64
+        && isBoundedString(data.clientName, 1, 240)
+        && isBoundedString(data.packageName, 0, 240)
+        && (data.totalPrice is number) && data.totalPrice >= 0 && data.totalPrice <= 1000000
+        && isValidPaymentStatus(data.depositStatus)
+        && isValidPaymentStatus(data.finalStatus)
+        && isValidPlatform(data.platform)
+        && data.checkoutTested is bool
+        && isBoundedString(data.draftDueDate, 0, 32)
+        && isBoundedString(data.launchDate, 0, 32)
+        && isBoundedString(data.testimonialLink, 0, 500)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidKpi(data) {
+      return data.keys().hasAll([
+          'ownerId', 'id', 'weekStarting', 'leadsAdded', 'newLoomsSent',
+          'followUpsSent', 'replies', 'callsBooked', 'dealsClosed', 'revenue',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'id', 'weekStarting', 'leadsAdded', 'newLoomsSent',
+          'followUpsSent', 'replies', 'callsBooked', 'dealsClosed', 'revenue',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.id)
+        && data.id.size() <= 64
+        && isBoundedString(data.weekStarting, 1, 32)
+        && (data.leadsAdded is number) && data.leadsAdded >= 0 && data.leadsAdded <= 100000
+        && (data.newLoomsSent is number) && data.newLoomsSent >= 0 && data.newLoomsSent <= 100000
+        && (data.followUpsSent is number) && data.followUpsSent >= 0 && data.followUpsSent <= 100000
+        && (data.replies is number) && data.replies >= 0 && data.replies <= 100000
+        && (data.callsBooked is number) && data.callsBooked >= 0 && data.callsBooked <= 100000
+        && (data.dealsClosed is number) && data.dealsClosed >= 0 && data.dealsClosed <= 100000
+        && (data.revenue is number) && data.revenue >= 0 && data.revenue <= 10000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHeroConfig(hero) {
+      return hero is map
+        && hero.keys().hasAll([
+          'eyebrow', 'headline', 'subheadline', 'primaryCta', 'secondaryCta',
+          'proofLine', 'bulletOne', 'bulletTwo', 'bulletThree', 'theme', 'courseLabel'
+        ])
+        && hero.keys().hasOnly([
+          'eyebrow', 'headline', 'subheadline', 'primaryCta', 'secondaryCta',
+          'proofLine', 'bulletOne', 'bulletTwo', 'bulletThree', 'theme', 'courseLabel',
+          'tierComparison'
+        ])
+        && isBoundedString(hero.eyebrow, 0, 200)
+        && isBoundedString(hero.headline, 0, 400)
+        && isBoundedString(hero.subheadline, 0, 800)
+        && isBoundedString(hero.primaryCta, 0, 120)
+        && isBoundedString(hero.secondaryCta, 0, 120)
+        && isBoundedString(hero.proofLine, 0, 400)
+        && isBoundedString(hero.bulletOne, 0, 400)
+        && isBoundedString(hero.bulletTwo, 0, 400)
+        && isBoundedString(hero.bulletThree, 0, 400)
+        && isValidHeroTheme(hero.theme)
+        && isBoundedString(hero.courseLabel, 0, 200)
+        && (!hero.keys().hasAny(['tierComparison']) || isBoundedString(hero.tierComparison, 0, 800));
+    }
+
+    function isValidPitchKit(data) {
+      return data.keys().hasAll([
+          'ownerId', 'leadId', 'auditItems', 'pitchAngle', 'hero',
+          'checklistStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'leadId', 'auditItems', 'pitchAngle', 'hero',
+          'checklistStatus', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.leadId)
+        && data.leadId.size() <= 64
+        && data.auditItems is list
+        && data.auditItems.size() <= 20
+        && (data.auditItems.size() == 0 || (
+          data.auditItems[0] is map
+          && data.auditItems[0].keys().hasAll(['id', 'label', 'detail', 'severity', 'checked'])
+          && data.auditItems[0].keys().hasOnly(['id', 'label', 'detail', 'severity', 'checked'])
+          && isBoundedString(data.auditItems[0].id, 1, 64)
+          && isBoundedString(data.auditItems[0].label, 0, 200)
+          && isBoundedString(data.auditItems[0].detail, 0, 600)
+          && data.auditItems[0].severity in ['High', 'Medium']
+          && data.auditItems[0].checked is bool
+        ))
+        && isBoundedString(data.pitchAngle, 0, 2000)
+        && isValidHeroConfig(data.hero)
+        && data.checklistStatus is map
+        && data.checklistStatus.size() <= 30
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspaceSettings(data) {
+      return data.keys().hasAll([
+          'ownerId', 'monthlyGoal', 'bottleneckNotes', 'routineChecked',
+          'portfolioUrl', 'theme', 'seededStarterData', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'monthlyGoal', 'bottleneckNotes', 'routineChecked',
+          'portfolioUrl', 'theme', 'seededStarterData', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && (data.monthlyGoal is number) && data.monthlyGoal >= 0 && data.monthlyGoal <= 10000000
+        && isBoundedString(data.bottleneckNotes, 0, 4000)
+        && data.routineChecked is map
+        && data.routineChecked.size() <= 40
+        && isBoundedString(data.portfolioUrl, 0, 500)
+        && data.theme in ['dark', 'light']
+        && data.seededStarterData is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'photoURL', 'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /leads/{leadId} {
+        allow get: if isValidId(userId) && isValidId(leadId) && isVerifiedOwner(userId)
+          && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(leadId) && isVerifiedOwner(userId)
+          && isValidLead(incoming())
+          && incoming().leadId == leadId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidId(userId) && isValidId(leadId) && isVerifiedOwner(userId)
+          && isValidLead(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().leadId == existing().leadId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'firstSentDate', 'followUpCount', 'nextActionDate', 'updatedAt'
+            ])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'academyName', 'niche', 'coursePrice', 'thinkificUrl', 'mainSiteUrl',
+              'founderName', 'email', 'socialHandle', 'mainDesignFlaw', 'figmaLink',
+              'loomLink', 'status', 'firstSentDate', 'followUpCount', 'nextActionDate',
+              'notes', 'updatedAt'
+            ])
+          );
+        allow delete: if isValidId(userId) && isValidId(leadId) && isVerifiedOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      match /deliveries/{deliveryId} {
+        allow get: if isValidId(userId) && isValidId(deliveryId) && isVerifiedOwner(userId)
+          && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(deliveryId) && isVerifiedOwner(userId)
+          && isValidDelivery(incoming())
+          && incoming().id == deliveryId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidId(userId) && isValidId(deliveryId) && isVerifiedOwner(userId)
+          && isValidDelivery(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'clientName', 'packageName', 'totalPrice', 'depositStatus', 'finalStatus',
+            'platform', 'checkoutTested', 'draftDueDate', 'launchDate',
+            'testimonialLink', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(deliveryId) && isVerifiedOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      match /kpis/{kpiId} {
+        allow get: if isValidId(userId) && isValidId(kpiId) && isVerifiedOwner(userId)
+          && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(kpiId) && isVerifiedOwner(userId)
+          && isValidKpi(incoming())
+          && incoming().id == kpiId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidId(userId) && isValidId(kpiId) && isVerifiedOwner(userId)
+          && isValidKpi(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'weekStarting', 'leadsAdded', 'newLoomsSent', 'followUpsSent',
+            'replies', 'callsBooked', 'dealsClosed', 'revenue', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(kpiId) && isVerifiedOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      match /pitchKits/{leadId} {
+        allow get: if isValidId(userId) && isValidId(leadId) && isVerifiedOwner(userId)
+          && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(leadId) && isVerifiedOwner(userId)
+          && isValidPitchKit(incoming())
+          && incoming().leadId == leadId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidId(userId) && isValidId(leadId) && isVerifiedOwner(userId)
+          && isValidPitchKit(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().leadId == existing().leadId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'auditItems', 'pitchAngle', 'hero', 'checklistStatus', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(leadId) && isVerifiedOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      match /workspace/{settingId} {
+        allow get: if isValidId(userId) && settingId == 'settings' && isVerifiedOwner(userId)
+          && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if false;
+        allow create: if isValidId(userId) && settingId == 'settings' && isVerifiedOwner(userId)
+          && isValidWorkspaceSettings(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidId(userId) && settingId == 'settings' && isVerifiedOwner(userId)
+          && isValidWorkspaceSettings(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'monthlyGoal', 'bottleneckNotes', 'routineChecked',
+            'portfolioUrl', 'theme', 'seededStarterData', 'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+    }
+  }
+}

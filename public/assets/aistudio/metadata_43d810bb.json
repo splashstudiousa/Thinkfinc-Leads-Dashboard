@@ -1,0 +1,6 @@
+{
+  "name": "Thinkific OS — Agency Command Center",
+  "description": "Solo agency command center for Thinkific redesign outreach, prospect audits, 90-second Loom prep, and client delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

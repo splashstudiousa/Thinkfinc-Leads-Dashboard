@@ -1,0 +1,438 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated agency owner profile stored in Firestore",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "High-ticket Thinkific prospect record in the agency pipeline",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "leadId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "academyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "niche": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "coursePrice": {
+          "type": "number"
+        },
+        "thinkificUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "mainSiteUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "founderName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "socialHandle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "mainDesignFlaw": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "figmaLink": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "loomLink": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "1 - To Audit",
+            "2 - Ready to Pitch",
+            "3 - Pitched (Day 1)",
+            "4 - Follow-Up Sent",
+            "5 - Replied / Interested",
+            "6 - Call Booked",
+            "7 - Proposal / Invoice Sent",
+            "8 - Closed Won",
+            "9 - Closed Lost / No Reply"
+          ]
+        },
+        "firstSentDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "followUpCount": {
+          "type": "number"
+        },
+        "nextActionDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "leadId",
+        "academyName",
+        "niche",
+        "coursePrice",
+        "thinkificUrl",
+        "mainSiteUrl",
+        "founderName",
+        "email",
+        "socialHandle",
+        "mainDesignFlaw",
+        "figmaLink",
+        "loomLink",
+        "status",
+        "firstSentDate",
+        "followUpCount",
+        "nextActionDate",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClientDelivery": {
+      "title": "ClientDelivery",
+      "description": "Active client delivery and payment milestone tracker",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "packageName": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "totalPrice": {
+          "type": "number"
+        },
+        "depositStatus": {
+          "type": "string",
+          "enum": ["Pending", "Invoiced", "Paid"]
+        },
+        "finalStatus": {
+          "type": "string",
+          "enum": ["Pending", "Invoiced", "Paid"]
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["Thinkific", "Framer", "Webflow", "WordPress"]
+        },
+        "checkoutTested": {
+          "type": "boolean"
+        },
+        "draftDueDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "launchDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "testimonialLink": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "clientName",
+        "packageName",
+        "totalPrice",
+        "depositStatus",
+        "finalStatus",
+        "platform",
+        "checkoutTested",
+        "draftDueDate",
+        "launchDate",
+        "testimonialLink",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeeklyKpi": {
+      "title": "WeeklyKpi",
+      "description": "Weekly agency outreach and revenue scorecard row",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekStarting": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "leadsAdded": {
+          "type": "number"
+        },
+        "newLoomsSent": {
+          "type": "number"
+        },
+        "followUpsSent": {
+          "type": "number"
+        },
+        "replies": {
+          "type": "number"
+        },
+        "callsBooked": {
+          "type": "number"
+        },
+        "dealsClosed": {
+          "type": "number"
+        },
+        "revenue": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "weekStarting",
+        "leadsAdded",
+        "newLoomsSent",
+        "followUpsSent",
+        "replies",
+        "callsBooked",
+        "dealsClosed",
+        "revenue",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PitchKit": {
+      "title": "PitchKit",
+      "description": "Audit findings, hero redesign copy spec, and Thinkific checklist state per lead",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "leadId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "auditItems": {
+          "type": "array"
+        },
+        "pitchAngle": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "hero": {
+          "type": "object"
+        },
+        "checklistStatus": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "leadId",
+        "auditItems",
+        "pitchAngle",
+        "hero",
+        "checklistStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceSettings": {
+      "title": "WorkspaceSettings",
+      "description": "Agency workspace preferences, monthly goal, bottleneck notes, routine checklist, and portfolio URL",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthlyGoal": {
+          "type": "number"
+        },
+        "bottleneckNotes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "routineChecked": {
+          "type": "object"
+        },
+        "portfolioUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"]
+        },
+        "seededStarterData": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "monthlyGoal",
+        "bottleneckNotes",
+        "routineChecked",
+        "portfolioUrl",
+        "theme",
+        "seededStarterData",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile document (owner-only read/write)"
+    },
+    "/users/{userId}/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "User-owned high-ticket Thinkific leads"
+    },
+    "/users/{userId}/deliveries/{deliveryId}": {
+      "schema": { "$ref": "#/entities/ClientDelivery" },
+      "description": "User-owned active client delivery projects"
+    },
+    "/users/{userId}/kpis/{kpiId}": {
+      "schema": { "$ref": "#/entities/WeeklyKpi" },
+      "description": "User-owned weekly KPI scorecards"
+    },
+    "/users/{userId}/pitchKits/{leadId}": {
+      "schema": { "$ref": "#/entities/PitchKit" },
+      "description": "User-owned prospect audit & pitch kit configurations keyed by leadId"
+    },
+    "/users/{userId}/workspace/{settingId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSettings" },
+      "description": "User-owned agency workspace settings document ('settings')"
+    }
+  }
+}

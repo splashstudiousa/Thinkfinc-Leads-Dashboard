@@ -1,0 +1,8 @@
+{
+  "name": "CourseLift Studio — Thinkific Agency Command Center",
+  "description": "High-ticket Thinkific lead pipeline, conversion audit studio, interactive hero mockup builder, Loom teleprompter, and client delivery tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

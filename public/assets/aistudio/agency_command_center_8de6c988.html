@@ -1,0 +1,877 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency Command Center — Thinkific Redesign OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F172A',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container-low': '#131C31',
+        'surface-container': '#1E293B',
+        'surface-container-high': '#273549',
+        'outline': '#475569',
+        'outline-variant': '#334155',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'primary-container': '#312E81',
+        'on-primary-container': '#E0E7FF',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1917',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FCD34D',
+        'info': '#38BDF8',
+        'on-info': '#082F49',
+        'info-container': '#0C4A6E',
+        'on-info-container': '#BAE6FD',
+        'error': '#E11D48',
+        'on-error': '#FFFFFF',
+        'error-accent': '#FB7185',
+        'error-container': '#4C0519',
+        'on-error-container': '#FECDD3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'metric': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[1024px] flex w-full bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Sidebar (220px) -->
+    <aside class="w-[220px] shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Logo + Workspace Badge -->
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <div class="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Thinkific OS</span>
+          </div>
+          <div class="px-md py-xs rounded-sm bg-surface-container border border-outline-variant flex items-center gap-xs">
+            <span class="material-symbols-outlined text-sm text-on-surface-variant shrink-0" aria-hidden="true">folder_open</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">I:\Thinkific-Agency</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Links -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="#command-center" class="flex items-center justify-between px-md py-sm rounded-md bg-primary-container text-on-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-base text-on-primary-container" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Command Center</span>
+            </span>
+          </a>
+
+          <a href="#pipeline" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">view_kanban</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Leads Pipeline</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">25</span>
+            </span>
+          </a>
+
+          <a href="#audits" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">fact_check</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Prospect Audits</span>
+            </span>
+          </a>
+
+          <a href="#delivery" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">deployed_code</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Client Delivery</span>
+            </span>
+          </a>
+
+          <a href="#kpis" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">bar_chart</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Weekly KPIs</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Quick Card -->
+      <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-lg p-md flex flex-col gap-xs">
+        <div class="flex items-center gap-sm">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-success uppercase tracking-wider" data-design-text-token="label-sm">Next Peak Outreach</span>
+        </div>
+        <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">6:00 PM PKT</p>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">US/UK Morning Window</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header Bar -->
+      <header class="px-xl py-lg border-b border-outline-variant bg-surface flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Agency Command Center</h1>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Solo Ops</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <button id="btn-import-csv" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Import CSV</span>
+          </button>
+
+          <button id="btn-export-csv" data-component-id="button-outline-success" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface-container text-success border border-success hover:bg-success-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Export Master CSV</span>
+          </button>
+
+          <button id="btn-add-lead" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary hover:bg-primary-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Lead</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Grid -->
+      <main class="p-xl flex flex-col gap-xl max-w-[1440px]">
+
+        <!-- Top Row: 5 KPI Stat Cards -->
+        <section aria-label="Key Performance Indicators" class="grid grid-cols-5 gap-md items-stretch">
+          <!-- KPI 1: Total Leads -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Leads</h2>
+              <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">groups</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p id="kpi-total-leads" class="font-metric text-metric-lg text-on-surface tabular-nums" data-design-text-token="metric-lg">26</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Across 4 niches</p>
+            </div>
+          </article>
+
+          <!-- KPI 2: Ready for Loom -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Ready for Loom</h2>
+              <span class="material-symbols-outlined text-base text-info" aria-hidden="true">videocam</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p class="font-metric text-metric-lg text-info tabular-nums" data-design-text-token="metric-lg">12</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">To Audit / Ready</p>
+            </div>
+          </article>
+
+          <!-- KPI 3: Pitched / Active -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Pitched / Active</h2>
+              <span class="material-symbols-outlined text-base text-on-primary-container" aria-hidden="true">send</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p id="kpi-pitched-active" class="font-metric text-metric-lg text-on-surface tabular-nums" data-design-text-token="metric-lg">8</p>
+              <p class="font-body text-body-sm text-info" data-design-text-token="body-sm">25% reply rate</p>
+            </div>
+          </article>
+
+          <!-- KPI 4: Follow-Ups Due (Amber Highlight) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-warning rounded-lg p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-label text-label-md text-warning" data-design-text-token="label-md">Follow-Ups Due</h2>
+              <span class="material-symbols-outlined text-base text-warning" aria-hidden="true">notifications_active</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p id="kpi-followups-due" class="font-metric text-metric-lg text-warning tabular-nums" data-design-text-token="metric-lg">3</p>
+              <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">Action needed today</p>
+            </div>
+          </article>
+
+          <!-- KPI 5: Closed Revenue (Emerald Green) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Closed Revenue</h2>
+              <span class="material-symbols-outlined text-base text-success" aria-hidden="true">payments</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p class="font-metric text-metric-lg text-success tabular-nums" data-design-text-token="metric-lg">$3,000</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2 clients closed</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Middle Row: 60% / 40% Split -->
+        <section aria-label="Daily Execution and Weekly Funnel" class="grid grid-cols-12 gap-lg items-stretch">
+
+          <!-- Left Card (60% -> 7 cols): Daily Execution Checklist (PKT) -->
+          <article data-component-id="card-checklist" data-component-type="card" data-component-variant="action" class="col-span-7 h-full bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+            <header class="flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Daily Execution Checklist (PKT)</h2>
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Nov 25, 2026</span>
+              </div>
+              <span id="checklist-progress-label" class="font-label text-label-md text-on-primary-container tabular-nums" data-design-text-token="label-md">4/6 completed</span>
+            </header>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden border border-outline-variant">
+              <div id="checklist-progress-bar" class="h-full bg-primary-accent rounded-full transition-colors duration-state-change" style="width: 66.67%;"></div>
+            </div>
+
+            <!-- 6 Interactive Checkbox Rows -->
+            <div id="checklist-items" class="flex flex-col gap-sm">
+              <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                <span class="flex items-center gap-md min-w-0">
+                  <input type="checkbox" checked class="checklist-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                  <span class="checklist-text font-body text-body-md text-on-surface-variant line-through" data-design-text-token="body-md">Mine &amp; verify 10 high-ticket ($750+) Thinkific leads</span>
+                </span>
+                <span class="shrink-0 px-sm py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Daytime PKT</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                <span class="flex items-center gap-md min-w-0">
+                  <input type="checkbox" checked class="checklist-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                  <span class="checklist-text font-body text-body-md text-on-surface-variant line-through" data-design-text-token="body-md">Create 5 Figma Hero redesign mockups</span>
+                </span>
+                <span class="shrink-0 px-sm py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Daytime PKT</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                <span class="flex items-center gap-md min-w-0">
+                  <input type="checkbox" checked class="checklist-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                  <span class="checklist-text font-body text-body-md text-on-surface-variant line-through" data-design-text-token="body-md">Record 5 personalized 90-second Loom videos</span>
+                </span>
+                <span class="shrink-0 px-sm py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Daytime PKT</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                <span class="flex items-center gap-md min-w-0">
+                  <input type="checkbox" checked class="checklist-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                  <span class="checklist-text font-body text-body-md text-on-surface-variant line-through" data-design-text-token="body-md">Send 5 Loom emails + LinkedIn DMs</span>
+                </span>
+                <span class="shrink-0 px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">6:00 PM PKT</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                <span class="flex items-center gap-md min-w-0">
+                  <input type="checkbox" class="checklist-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                  <span class="checklist-text font-body text-body-md text-on-surface" data-design-text-token="body-md">Clear all Day 3 / Day 7 / Day 14 follow-ups</span>
+                </span>
+                <span class="shrink-0 px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">7:00 PM PKT</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                <span class="flex items-center gap-md min-w-0">
+                  <input type="checkbox" class="checklist-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                  <span class="checklist-text font-body text-body-md text-on-surface" data-design-text-token="body-md">Reply to warm leads &amp; run discovery calls</span>
+                </span>
+                <span class="shrink-0 px-sm py-xs rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">Evening PKT</span>
+              </label>
+            </div>
+          </article>
+
+          <!-- Right Card (40% -> 5 cols): Weekly Funnel & Revenue Target -->
+          <article data-component-id="card-funnel" data-component-type="card" data-component-variant="action" class="col-span-5 h-full bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col justify-between gap-lg">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Weekly Funnel &amp; Target</h2>
+              <span class="font-label text-label-md text-info tabular-nums shrink-0" data-design-text-token="label-md">4% Loom → Deal</span>
+            </header>
+
+            <!-- Mini Funnel Visualization (25 Looms -> 6 Replies -> 3 Calls -> 1 Deal) -->
+            <div class="grid grid-cols-4 gap-sm">
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+                <span class="font-metric text-headline-lg text-info tabular-nums" data-design-text-token="headline-lg">25</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Looms</span>
+                <div class="w-full h-1.5 rounded-full bg-info mt-xs"></div>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+                <span class="font-metric text-headline-lg text-on-primary-container tabular-nums" data-design-text-token="headline-lg">6</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Replies</span>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-high mt-xs overflow-hidden">
+                  <div class="h-full bg-primary-accent rounded-full" style="width: 48%;"></div>
+                </div>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+                <span class="font-metric text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">3</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Calls</span>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-high mt-xs overflow-hidden">
+                  <div class="h-full bg-primary-accent rounded-full" style="width: 30%;"></div>
+                </div>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+                <span class="font-metric text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">1</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Deal</span>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-high mt-xs overflow-hidden">
+                  <div class="h-full bg-success rounded-full" style="width: 20%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- $5,000 Monthly Goal Progress Bar -->
+            <div class="flex flex-col gap-sm bg-surface-container-low border border-outline-variant rounded-md p-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Monthly Revenue Goal</span>
+                <span class="font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">$3,000 / $5,000 (60%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+                <div class="h-full bg-success rounded-full" style="width: 60%;"></div>
+              </div>
+            </div>
+
+            <!-- Editable Bottleneck Notes Box -->
+            <div class="flex flex-col gap-xs">
+              <label for="bottleneck-notes" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Bottleneck Notes</label>
+              <textarea id="bottleneck-notes" rows="3" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-md focus:border-primary-accent focus:ring-1 focus:ring-primary-accent resize-none">Medical CE founders respond best to Looms showing mobile checkout drop-off. Need 2 more Figma hero concepts for Real Estate batch before 6:00 PM PKT.</textarea>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Full-Width Card: Leads & Outreach Pipeline -->
+        <section id="pipeline" aria-label="Leads and Outreach Pipeline" class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Leads &amp; Outreach Pipeline</h2>
+              <span id="visible-leads-count" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4 showing</span>
+            </div>
+
+            <!-- Filter Toolbar -->
+            <div class="flex flex-wrap items-center gap-md">
+              <!-- Search bar -->
+              <div class="relative">
+                <span class="material-symbols-outlined text-base text-on-surface-variant absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="pipeline-search" type="text" placeholder="Search academy, niche, founder, price..." class="w-[260px] pl-3xl pr-md py-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant font-body text-body-sm focus:border-primary-accent focus:ring-1 focus:ring-primary-accent">
+              </div>
+
+              <!-- Status dropdown -->
+              <select id="pipeline-status-filter" aria-label="Filter by status" class="rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md py-sm pl-md pr-3xl focus:border-primary-accent focus:ring-1 focus:ring-primary-accent">
+                <option value="all">All Statuses</option>
+                <option value="1 - To Audit">1 - To Audit</option>
+                <option value="3 - Pitched (Day 1)">3 - Pitched (Day 1)</option>
+                <option value="5 - Replied">5 - Replied</option>
+              </select>
+
+              <!-- Toggle pill: Due Today Only -->
+              <button id="btn-due-today" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                <span data-design-text-token="label-md">Due Today Only</span>
+              </button>
+
+              <!-- Niche filter pills -->
+              <div id="niche-filters" class="flex items-center gap-xs bg-surface-container-low p-xs rounded-full border border-outline-variant">
+                <button type="button" data-niche="all" class="niche-pill px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">All</button>
+                <button type="button" data-niche="Medical Aesthetics" class="niche-pill px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Medical Aesthetics</button>
+                <button type="button" data-niche="Real Estate" class="niche-pill px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Real Estate</button>
+                <button type="button" data-niche="Coaching" class="niche-pill px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Coaching</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6-Column Roomy Data Table -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto border border-outline-variant rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="w-[19%] px-md py-md text-on-surface-variant uppercase tracking-wider">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Academy</span>
+                  </th>
+                  <th scope="col" class="w-[15%] px-md py-md text-on-surface-variant uppercase tracking-wider">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Price &amp; Niche</span>
+                  </th>
+                  <th scope="col" class="w-[20%] px-md py-md text-on-surface-variant uppercase tracking-wider">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Links &amp; Contact</span>
+                  </th>
+                  <th scope="col" class="w-[19%] px-md py-md text-on-surface-variant uppercase tracking-wider">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Design Flaw</span>
+                  </th>
+                  <th scope="col" class="w-[14%] px-md py-md text-on-surface-variant uppercase tracking-wider">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Status &amp; Next</span>
+                  </th>
+                  <th scope="col" class="w-[13%] px-md py-md text-on-surface-variant uppercase tracking-wider text-right">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="pipeline-tbody" class="divide-y divide-outline-variant bg-surface-container">
+                <!-- Row 1: Ascend Anesthesia Seminars -->
+                <tr class="lead-row hover:bg-surface-container-high transition-colors duration-state-change" data-niche="Medical Aesthetics" data-status="3 - Pitched (Day 1)" data-due="true">
+                  <td class="px-md py-lg align-top">
+                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ascend Anesthesia</div>
+                    <div class="font-body text-body-sm text-on-surface-variant mt-xs" data-design-text-token="body-sm">Dr. Andrew Rice</div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-col items-start gap-xs">
+                      <span class="inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md tabular-nums" data-design-text-token="label-md">$3,899.99</span>
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Medical CE</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-wrap gap-xs mb-xs">
+                      <a href="#thinkific" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-info hover:border-info font-label text-label-sm" data-design-text-token="label-sm">Thinkific</a>
+                      <a href="#main-site" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Main Site</a>
+                      <a href="#figma" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-primary-container hover:border-primary-accent font-label text-label-sm" data-design-text-token="label-sm">Figma</a>
+                      <a href="#loom" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Loom</a>
+                    </div>
+                    <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">andrew@ascendanesthesia.com</div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">Lorem Ipsum on Contact page; $2,550 price gap unclear vs Gold</p>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-col items-start gap-xs">
+                      <select aria-label="Lead status" class="row-status-select rounded-md bg-primary-container border border-primary-accent text-on-primary-container font-label text-label-sm py-xs pl-sm pr-2xl">
+                        <option value="1 - To Audit">1 - To Audit</option>
+                        <option value="3 - Pitched (Day 1)" selected>3 - Pitched (Day 1)</option>
+                        <option value="5 - Replied">5 - Replied</option>
+                      </select>
+                      <span class="fu-alert font-label text-label-sm text-warning tabular-nums" data-fu="1" data-design-text-token="label-sm">FU: 1 • Today (DUE)</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-lg align-top text-right">
+                    <div class="inline-flex flex-col items-end gap-xs">
+                      <button type="button" class="btn-mark-pitched px-sm py-xs rounded-sm bg-primary text-on-primary hover:bg-primary-accent font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Mark Pitched</button>
+                      <button type="button" class="btn-add-fu px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">+1 Follow-Up</button>
+                      <button type="button" class="px-sm py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Injectables EDU -->
+                <tr class="lead-row hover:bg-surface-container-high transition-colors duration-state-change" data-niche="Medical Aesthetics" data-status="5 - Replied" data-due="false">
+                  <td class="px-md py-lg align-top">
+                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Injectables EDU</div>
+                    <div class="font-body text-body-sm text-on-surface-variant mt-xs" data-design-text-token="body-sm">Cassie Lane</div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-col items-start gap-xs">
+                      <span class="inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md tabular-nums" data-design-text-token="label-md">$2,450.00</span>
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Med Aesthetics</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-wrap gap-xs mb-xs">
+                      <a href="#thinkific" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-info hover:border-info font-label text-label-sm" data-design-text-token="label-sm">Thinkific</a>
+                      <a href="#main-site" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Main Site</a>
+                      <a href="#figma" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-primary-container hover:border-primary-accent font-label text-label-sm" data-design-text-token="label-sm">Figma</a>
+                      <a href="#loom" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Loom</a>
+                    </div>
+                    <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">cassie@injectablesedu.com</div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">Hero CTA buried below 3-paragraph bio; no CME trust bar</p>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-col items-start gap-xs">
+                      <select aria-label="Lead status" class="row-status-select rounded-md bg-info-container border border-info text-on-info-container font-label text-label-sm py-xs pl-sm pr-2xl">
+                        <option value="1 - To Audit">1 - To Audit</option>
+                        <option value="3 - Pitched (Day 1)">3 - Pitched (Day 1)</option>
+                        <option value="5 - Replied" selected>5 - Replied</option>
+                      </select>
+                      <span class="fu-alert font-label text-label-sm text-info tabular-nums" data-fu="2" data-design-text-token="label-sm">FU: 2 • Call Thu 7 PM</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-lg align-top text-right">
+                    <div class="inline-flex flex-col items-end gap-xs">
+                      <button type="button" class="btn-mark-pitched px-sm py-xs rounded-sm bg-primary text-on-primary hover:bg-primary-accent font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Mark Pitched</button>
+                      <button type="button" class="btn-add-fu px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">+1 Follow-Up</button>
+                      <button type="button" class="px-sm py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Rock On Success -->
+                <tr class="lead-row hover:bg-surface-container-high transition-colors duration-state-change" data-niche="Coaching" data-status="1 - To Audit" data-due="true">
+                  <td class="px-md py-lg align-top">
+                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rock On Success</div>
+                    <div class="font-body text-body-sm text-on-surface-variant mt-xs" data-design-text-token="body-sm">Pat Roque</div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-col items-start gap-xs">
+                      <span class="inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md tabular-nums" data-design-text-token="label-md">$1,497.00</span>
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Coaching</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-wrap gap-xs mb-xs">
+                      <a href="#thinkific" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-info hover:border-info font-label text-label-sm" data-design-text-token="label-sm">Thinkific</a>
+                      <a href="#main-site" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Main Site</a>
+                      <a href="#figma" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-primary-container hover:border-primary-accent font-label text-label-sm" data-design-text-token="label-sm">Figma</a>
+                    </div>
+                    <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">pat@rockonsuccess.com</div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">Default Thinkific Empire theme; curriculum accordion clipped on mobile</p>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-col items-start gap-xs">
+                      <select aria-label="Lead status" class="row-status-select rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm py-xs pl-sm pr-2xl">
+                        <option value="1 - To Audit" selected>1 - To Audit</option>
+                        <option value="3 - Pitched (Day 1)">3 - Pitched (Day 1)</option>
+                        <option value="5 - Replied">5 - Replied</option>
+                      </select>
+                      <span class="fu-alert font-label text-label-sm text-error-accent tabular-nums" data-fu="0" data-design-text-token="label-sm">FU: 0 • Audit (DUE)</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-lg align-top text-right">
+                    <div class="inline-flex flex-col items-end gap-xs">
+                      <button type="button" class="btn-mark-pitched px-sm py-xs rounded-sm bg-primary text-on-primary hover:bg-primary-accent font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Mark Pitched</button>
+                      <button type="button" class="btn-add-fu px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">+1 Follow-Up</button>
+                      <button type="button" class="px-sm py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Griffin Animation -->
+                <tr class="lead-row hover:bg-surface-container-high transition-colors duration-state-change" data-niche="Real Estate" data-status="3 - Pitched (Day 1)" data-due="true">
+                  <td class="px-md py-lg align-top">
+                    <div class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Griffin Animation</div>
+                    <div class="font-body text-body-sm text-on-surface-variant mt-xs" data-design-text-token="body-sm">Eddie Chew</div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-col items-start gap-xs">
+                      <span class="inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md tabular-nums" data-design-text-token="label-md">$1,250.00</span>
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Coaching</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-wrap gap-xs mb-xs">
+                      <a href="#thinkific" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-info hover:border-info font-label text-label-sm" data-design-text-token="label-sm">Thinkific</a>
+                      <a href="#main-site" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Main Site</a>
+                      <a href="#loom" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Loom</a>
+                    </div>
+                    <div class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">eddie@griffinanimation.com</div>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">No student reel above the fold; checkout lacks deliverables list</p>
+                  </td>
+                  <td class="px-md py-lg align-top">
+                    <div class="flex flex-col items-start gap-xs">
+                      <select aria-label="Lead status" class="row-status-select rounded-md bg-primary-container border border-primary-accent text-on-primary-container font-label text-label-sm py-xs pl-sm pr-2xl">
+                        <option value="1 - To Audit">1 - To Audit</option>
+                        <option value="3 - Pitched (Day 1)" selected>3 - Pitched (Day 1)</option>
+                        <option value="5 - Replied">5 - Replied</option>
+                      </select>
+                      <span class="fu-alert font-label text-label-sm text-warning tabular-nums" data-fu="1" data-design-text-token="label-sm">FU: 1 • Today (DUE)</span>
+                    </div>
+                  </td>
+                  <td class="px-md py-lg align-top text-right">
+                    <div class="inline-flex flex-col items-end gap-xs">
+                      <button type="button" class="btn-mark-pitched px-sm py-xs rounded-sm bg-primary text-on-primary hover:bg-primary-accent font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Mark Pitched</button>
+                      <button type="button" class="btn-add-fu px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">+1 Follow-Up</button>
+                      <button type="button" class="px-sm py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Lead Modal (hidden by default) -->
+  <div id="add-lead-modal" class="hidden fixed inset-0 z-50 bg-surface/80 flex items-center justify-center p-2xl" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-lg bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+      <header class="flex items-center justify-between">
+        <h3 id="modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add New Thinkific Lead</h3>
+        <button id="btn-close-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="add-lead-form" class="flex flex-col gap-md">
+        <div class="grid grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="input-academy" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Academy Name</label>
+            <input id="input-academy" type="text" required placeholder="e.g. Apex Real Estate Academy" class="rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="input-founder" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Founder</label>
+            <input id="input-founder" type="text" required placeholder="e.g. Jordan Blake" class="rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="input-price" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Course Price ($)</label>
+            <input id="input-price" type="text" required placeholder="$1,997.00" class="rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="input-niche" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Niche</label>
+            <select id="input-niche" class="rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm">
+              <option value="Medical Aesthetics">Medical Aesthetics</option>
+              <option value="Real Estate">Real Estate</option>
+              <option value="Coaching">Coaching</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="input-email" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Email</label>
+          <input id="input-email" type="email" required placeholder="founder@academy.com" class="rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="input-flaw" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Main Design Flaw</label>
+          <input id="input-flaw" type="text" required placeholder="e.g. Generic hero banner; missing social proof above pricing" class="rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm">
+        </div>
+        <div class="flex items-center justify-end gap-md pt-sm">
+          <button id="btn-cancel-modal" type="button" class="px-lg py-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg">Cancel</button>
+          <button type="submit" class="px-lg py-sm rounded-md bg-primary text-on-primary hover:bg-primary-accent font-label text-label-lg">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast-banner" class="hidden fixed bottom-2xl right-2xl z-50 px-lg py-md rounded-md bg-surface-container border border-success text-on-surface flex items-center gap-sm">
+    <span class="material-symbols-outlined text-base text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-text" class="font-label text-label-md" data-design-text-token="label-md">Action saved</span>
+  </div>
+
+  <script>
+    (function () {
+      function showToast(msg) {
+        var toast = document.getElementById('toast-banner');
+        var text = document.getElementById('toast-text');
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 2400);
+      }
+
+      // Checklist progress
+      var checkboxes = document.querySelectorAll('.checklist-cb');
+      var progressLabel = document.getElementById('checklist-progress-label');
+      var progressBar = document.getElementById('checklist-progress-bar');
+
+      function updateChecklist() {
+        var total = checkboxes.length;
+        var done = 0;
+        checkboxes.forEach(function (cb) {
+          var label = cb.closest('label');
+          var textEl = label ? label.querySelector('.checklist-text') : null;
+          if (cb.checked) {
+            done++;
+            if (textEl) {
+              textEl.classList.add('line-through', 'text-on-surface-variant');
+              textEl.classList.remove('text-on-surface');
+            }
+          } else {
+            if (textEl) {
+              textEl.classList.remove('line-through', 'text-on-surface-variant');
+              textEl.classList.add('text-on-surface');
+            }
+          }
+        });
+        if (progressLabel) progressLabel.textContent = done + '/' + total + ' completed';
+        if (progressBar) progressBar.style.width = ((done / total) * 100).toFixed(2) + '%';
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', updateChecklist);
+      });
+
+      // Pipeline filters
+      var searchInput = document.getElementById('pipeline-search');
+      var statusFilter = document.getElementById('pipeline-status-filter');
+      var dueTodayBtn = document.getElementById('btn-due-today');
+      var nicheButtons = document.querySelectorAll('.niche-pill');
+      var visibleCount = document.getElementById('visible-leads-count');
+      var activeNiche = 'all';
+      var dueOnly = false;
+
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').toLowerCase().trim();
+        var st = statusFilter ? statusFilter.value : 'all';
+        var rows = document.querySelectorAll('#pipeline-tbody .lead-row');
+        var count = 0;
+        rows.forEach(function (row) {
+          var text = row.textContent.toLowerCase();
+          var rowNiche = row.getAttribute('data-niche') || '';
+          var rowStatus = row.getAttribute('data-status') || '';
+          var rowDue = row.getAttribute('data-due') === 'true';
+
+          var matchSearch = !q || text.indexOf(q) !== -1;
+          var matchStatus = st === 'all' || rowStatus === st;
+          var matchNiche = activeNiche === 'all' || rowNiche === activeNiche;
+          var matchDue = !dueOnly || rowDue;
+
+          if (matchSearch && matchStatus && matchNiche && matchDue) {
+            row.classList.remove('hidden');
+            count++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+        if (visibleCount) visibleCount.textContent = count + ' showing';
+      }
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+
+      if (dueTodayBtn) {
+        dueTodayBtn.addEventListener('click', function () {
+          dueOnly = !dueOnly;
+          dueTodayBtn.setAttribute('aria-pressed', dueOnly ? 'true' : 'false');
+          if (dueOnly) {
+            dueTodayBtn.classList.add('bg-warning-container', 'border-warning', 'text-on-warning-container');
+            dueTodayBtn.classList.remove('bg-surface-container-low', 'border-outline-variant', 'text-on-surface-variant');
+          } else {
+            dueTodayBtn.classList.remove('bg-warning-container', 'border-warning', 'text-on-warning-container');
+            dueTodayBtn.classList.add('bg-surface-container-low', 'border-outline-variant', 'text-on-surface-variant');
+          }
+          applyFilters();
+        });
+      }
+
+      nicheButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeNiche = btn.getAttribute('data-niche') || 'all';
+          nicheButtons.forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-on-surface-variant');
+          applyFilters();
+        });
+      });
+
+      // Row quick actions
+      document.getElementById('pipeline-tbody').addEventListener('click', function (e) {
+        var target = e.target;
+        var row = target.closest('.lead-row');
+        if (!row) return;
+
+        if (target.classList.contains('btn-mark-pitched')) {
+          var sel = row.querySelector('.row-status-select');
+          if (sel) {
+            sel.value = '3 - Pitched (Day 1)';
+            row.setAttribute('data-status', '3 - Pitched (Day 1)');
+          }
+          showToast('Lead marked as Pitched (Day 1)');
+        }
+
+        if (target.classList.contains('btn-add-fu')) {
+          var fuEl = row.querySelector('.fu-alert');
+          if (fuEl) {
+            var current = parseInt(fuEl.getAttribute('data-fu') || '0', 10) + 1;
+            fuEl.setAttribute('data-fu', String(current));
+            fuEl.textContent = 'FU: ' + current + ' • Next: +3 Days';
+            fuEl.classList.remove('text-warning', 'text-error-accent');
+            fuEl.classList.add('text-info');
+            row.setAttribute('data-due', 'false');
+          }
+          showToast('Follow-up logged (+1)');
+        }
+      });
+
+      // Header buttons
+      var btnImport = document.getElementById('btn-import-csv');
+      var btnExport = document.getElementById('btn-export-csv');
+      if (btnImport) btnImport.addEventListener('click', function () { showToast('CSV import ready — select a file from I:\\Thinkific-Agency'); });
+      if (btnExport) btnExport.addEventListener('click', function () { showToast('Master CSV snapshot prepared (26 leads)'); });
+
+      // Add Lead modal
+      var modal = document.getElementById('add-lead-modal');
+      var btnAdd = document.getElementById('btn-add-lead');
+      var btnClose = document.getElementById('btn-close-modal');
+      var btnCancel = document.getElementById('btn-cancel-modal');
+      var form = document.getElementById('add-lead-form');
+
+      function closeModal() {
+        if (modal) modal.classList.add('hidden');
+      }
+
+      if (btnAdd && modal) btnAdd.addEventListener('click', function () { modal.classList.remove('hidden'); });
+      if (btnClose) btnClose.addEventListener('click', closeModal);
+      if (btnCancel) btnCancel.addEventListener('click', closeModal);
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var academy = document.getElementById('input-academy').value;
+          closeModal();
+          form.reset();
+          showToast('Added "' + academy + '" to Leads Pipeline');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

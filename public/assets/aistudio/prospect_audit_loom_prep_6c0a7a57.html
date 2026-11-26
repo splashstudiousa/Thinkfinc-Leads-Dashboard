@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prospect Audit &amp; Loom Prep — Thinkific Redesign OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F172A',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container-low': '#131C31',
+        'surface-container': '#1E293B',
+        'surface-container-high': '#273549',
+        'outline': '#475569',
+        'outline-variant': '#334155',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'primary-container': '#312E81',
+        'on-primary-container': '#E0E7FF',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#6EE7B7',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1917',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FCD34D',
+        'info': '#38BDF8',
+        'on-info': '#082F49',
+        'info-container': '#0C4A6E',
+        'on-info-container': '#BAE6FD',
+        'error': '#E11D48',
+        'on-error': '#FFFFFF',
+        'error-accent': '#FB7185',
+        'error-container': '#4C0519',
+        'on-error-container': '#FECDD3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'metric': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[1024px] flex w-full bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Sidebar (220px) — Exact Shell Parity -->
+    <aside class="w-[220px] shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Logo + Workspace Badge -->
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <div class="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Thinkific OS</span>
+          </div>
+          <div class="px-md py-xs rounded-sm bg-surface-container border border-outline-variant flex items-center gap-xs">
+            <span class="material-symbols-outlined text-sm text-on-surface-variant shrink-0" aria-hidden="true">folder_open</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">I:\Thinkific-Agency</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Links -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+          <a href="../agency-command-center/AgencyCommandCenter.html" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Command Center</span>
+            </span>
+          </a>
+
+          <a href="#pipeline" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">view_kanban</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Leads Pipeline</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">25</span>
+            </span>
+          </a>
+
+          <a href="#audits" class="flex items-center justify-between px-md py-sm rounded-md bg-primary-container text-on-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-base text-on-primary-container" aria-hidden="true">fact_check</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Prospect Audits</span>
+            </span>
+          </a>
+
+          <a href="#delivery" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">deployed_code</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Client Delivery</span>
+            </span>
+          </a>
+
+          <a href="#kpis" class="flex items-center justify-between px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">bar_chart</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Weekly KPIs</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Quick Card -->
+      <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-lg p-md flex flex-col gap-xs">
+        <div class="flex items-center gap-sm">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-success uppercase tracking-wider" data-design-text-token="label-sm">Next Peak Outreach</span>
+        </div>
+        <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">6:00 PM PKT</p>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">US/UK Morning Window</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header Bar — Exact Shell Parity -->
+      <header class="px-xl py-lg border-b border-outline-variant bg-surface flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Prospect Audit &amp; Loom Prep</h1>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Solo Ops</span>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <button id="btn-import-csv" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Import CSV</span>
+          </button>
+
+          <button id="btn-export-csv" data-component-id="button-outline-success" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-surface-container text-success border border-success hover:bg-success-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Export Master CSV</span>
+          </button>
+
+          <button id="btn-add-lead" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary hover:bg-primary-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Lead</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Split-Screen Workspace -->
+      <main class="p-xl max-w-[1440px]">
+        <div class="grid grid-cols-12 gap-xl items-start">
+
+          <!-- LEFT COLUMN (6 cols): Prospect Info, 5 Conversion Leaks, Before vs Figma Previews -->
+          <div class="col-span-6 flex flex-col gap-xl">
+
+            <!-- Prospect Info Card -->
+            <section aria-label="Prospect Summary" data-component-id="card-prospect" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center gap-sm">
+                    <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ascend Anesthesia Seminars</h2>
+                    <span class="inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md tabular-nums" data-design-text-token="label-md">$3,899.99</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dr. Andrew Rice • <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">andrew@ascendanesthesia.com</span></p>
+                </div>
+                <span id="prospect-status-pill" class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">FU: 1 • Due Today</span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-md pt-sm border-t border-outline-variant">
+                <div class="flex items-center gap-xs">
+                  <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Medical CE</span>
+                  <span class="inline-flex items-center px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">3 - Pitched (Day 1)</span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <a href="#thinkific" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-info hover:border-info font-label text-label-sm" data-design-text-token="label-sm">Thinkific</a>
+                  <a href="#main-site" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Main Site</a>
+                  <a href="#figma" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-primary-container hover:border-primary-accent font-label text-label-sm" data-design-text-token="label-sm">Figma</a>
+                  <a href="#loom" class="px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Loom</a>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5 Conversion Leaks Checklist Card -->
+            <section aria-label="5 Conversion Leaks" data-component-id="card-leaks" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md">
+              <header class="flex items-center justify-between gap-md">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">5 Conversion Leaks</h2>
+                <span id="leaks-counter" class="font-label text-label-md text-error-accent tabular-nums" data-design-text-token="label-md">5/5 active leaks</span>
+              </header>
+
+              <div class="flex flex-col gap-sm">
+                <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                  <span class="flex items-center gap-md min-w-0">
+                    <input type="checkbox" checked class="leak-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Lorem Ipsum placeholder copy on Contact &amp; FAQ page</span>
+                  </span>
+                  <span class="shrink-0 px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Critical</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                  <span class="flex items-center gap-md min-w-0">
+                    <input type="checkbox" checked class="leak-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">$2,550 price gap vs. Gold Tier unexplained on pricing table</span>
+                  </span>
+                  <span class="shrink-0 px-sm py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Critical</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                  <span class="flex items-center gap-md min-w-0">
+                    <input type="checkbox" checked class="leak-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Generic Thinkific hero lacks 24 CME credit accreditation proof</span>
+                  </span>
+                  <span class="shrink-0 px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                  <span class="flex items-center gap-md min-w-0">
+                    <input type="checkbox" checked class="leak-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Mobile enrollment CTA pushed below 4 scrolls of dense text</span>
+                  </span>
+                  <span class="shrink-0 px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-md px-md py-sm rounded-md bg-surface-container-low border border-outline-variant hover:border-outline cursor-pointer transition-colors duration-state-change">
+                  <span class="flex items-center gap-md min-w-0">
+                    <input type="checkbox" checked class="leak-cb w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-accent focus:ring-primary-accent">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Zero faculty credentials or attendee pass-rate proof above fold</span>
+                  </span>
+                  <span class="shrink-0 px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                </label>
+              </div>
+            </section>
+
+            <!-- Side-by-Side Before Screenshot vs Figma Hero Mockup -->
+            <section aria-label="Before and After Visual Comparison" data-component-id="card-comparison" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md">
+              <header class="flex items-center justify-between gap-md">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Visual Redesign Comparison</h2>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1440px Desktop Hero</span>
+              </header>
+
+              <div class="grid grid-cols-2 gap-md items-stretch">
+                <!-- Before Screenshot Placeholder -->
+                <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-error-accent" data-design-text-token="label-sm">Before Screenshot</span>
+                    <span class="material-symbols-outlined text-sm text-on-surface-variant" aria-hidden="true">broken_image</span>
+                  </div>
+                  <div class="bg-surface border border-outline-variant rounded-sm p-md flex flex-col gap-sm min-h-[170px] justify-between">
+                    <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+                      <div class="w-16 h-2 rounded-sm bg-outline-variant"></div>
+                      <div class="flex gap-xs">
+                        <div class="w-8 h-2 rounded-sm bg-outline-variant"></div>
+                        <div class="w-8 h-2 rounded-sm bg-outline-variant"></div>
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-xs my-auto">
+                      <div class="w-3/4 h-3 rounded-sm bg-outline"></div>
+                      <div class="w-full h-2 rounded-sm bg-outline-variant"></div>
+                      <div class="w-2/3 h-2 rounded-sm bg-outline-variant"></div>
+                      <div class="mt-xs px-sm py-xs rounded-sm bg-error-container text-on-error-container font-label text-label-sm w-fit" data-design-text-token="label-sm">Lorem Ipsum • Buried CTA</div>
+                    </div>
+                    <div class="flex items-center justify-between pt-xs border-t border-outline-variant">
+                      <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Thinkific Default</span>
+                      <span class="font-label text-label-sm text-error-accent" data-design-text-token="label-sm">No Price Anchor</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Figma Hero Mockup Placeholder -->
+                <div class="bg-surface-container-low border border-primary-accent rounded-md p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Figma Hero Mockup</span>
+                    <span class="material-symbols-outlined text-sm text-info" aria-hidden="true">design_services</span>
+                  </div>
+                  <div class="bg-surface border border-outline-variant rounded-sm p-md flex flex-col gap-sm min-h-[170px] justify-between">
+                    <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+                      <span class="font-label text-label-sm text-info" data-design-text-token="label-sm">24 CME Credits</span>
+                      <span class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">$3,899.99</span>
+                    </div>
+                    <div class="flex flex-col gap-xs my-auto">
+                      <div class="w-5/6 h-3 rounded-sm bg-on-surface"></div>
+                      <div class="w-2/3 h-2 rounded-sm bg-on-surface-variant"></div>
+                      <div class="mt-xs flex items-center gap-xs">
+                        <span class="px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Reserve Seat</span>
+                        <span class="px-sm py-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Compare Tiers</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-xs border-t border-outline-variant">
+                      <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Figma Frame v2</span>
+                      <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Trust Bar + CTA</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN (6 cols): Rewritten Hero Copy & 90-Second Loom Script + Cold Email -->
+          <div class="col-span-6 flex flex-col gap-xl">
+
+            <!-- Editable Rewritten Hero Copy Card -->
+            <section aria-label="Rewritten Hero Copy" data-component-id="card-hero-copy" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md">
+              <header class="flex items-center justify-between gap-md">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Rewritten Hero Copy</h2>
+                <button type="button" class="btn-copy-field px-md py-xs rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-sm transition-colors duration-state-change" data-copy-target="all-hero" data-design-text-token="label-sm">Copy All</button>
+              </header>
+
+              <!-- Headline -->
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <label for="copy-headline" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Headline</label>
+                  <button type="button" class="btn-copy-field inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-primary-container hover:border-primary-accent font-label text-label-sm" data-copy-target="copy-headline" data-design-text-token="label-sm">Copy Text</button>
+                </div>
+                <input id="copy-headline" type="text" value="Master Ultrasound-Guided Regional Anesthesia &amp; Earn 24 AMA PRA Category 1 Credits" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm focus:border-primary-accent focus:ring-1 focus:ring-primary-accent">
+              </div>
+
+              <!-- Subheadline -->
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <label for="copy-subheadline" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Subheadline</label>
+                  <button type="button" class="btn-copy-field inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-primary-container hover:border-primary-accent font-label text-label-sm" data-copy-target="copy-subheadline" data-design-text-token="label-sm">Copy Text</button>
+                </div>
+                <textarea id="copy-subheadline" rows="2" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm focus:border-primary-accent focus:ring-1 focus:ring-primary-accent resize-none">Hands-on cadaver workshops and on-demand Thinkific modules led by Dr. Andrew Rice—built for practicing CRNAs and anesthesiologists.</textarea>
+              </div>
+
+              <!-- CTA -->
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <label for="copy-cta" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">CTA</label>
+                  <button type="button" class="btn-copy-field inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-primary-container hover:border-primary-accent font-label text-label-sm" data-copy-target="copy-cta" data-design-text-token="label-sm">Copy Text</button>
+                </div>
+                <input id="copy-cta" type="text" value="Reserve Your Seat — $3,899.99 Platinum or Compare Gold" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm focus:border-primary-accent focus:ring-1 focus:ring-primary-accent">
+              </div>
+
+              <!-- Tier Comparison -->
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <label for="copy-tiers" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Tier Comparison</label>
+                  <button type="button" class="btn-copy-field inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-primary-container hover:border-primary-accent font-label text-label-sm" data-copy-target="copy-tiers" data-design-text-token="label-sm">Copy Text</button>
+                </div>
+                <textarea id="copy-tiers" rows="3" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm focus:border-primary-accent focus:ring-1 focus:ring-primary-accent resize-none">Gold ($1,349.99): 18h On-Demand Video + CME Quiz • Platinum ($3,899.99): Everything in Gold + 2-Day Live Cadaver Lab + 1-on-1 Nerve Block Coaching</textarea>
+              </div>
+            </section>
+
+            <!-- 90-Second Loom Script & Cold Email Card -->
+            <section aria-label="90-Second Loom Script and Cold Email" data-component-id="card-loom-script" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md">
+              <header class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-base text-info shrink-0" aria-hidden="true">videocam</span>
+                    <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">90-Second Loom Script &amp; Cold Email</h2>
+                  </div>
+                </div>
+                <div class="flex items-center justify-end">
+                  <button id="btn-mark-pitch-sent" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-primary text-on-primary hover:bg-primary-accent transition-colors duration-state-change ease-state-change shrink-0">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">send</span>
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Mark Pitch Sent</span>
+                  </button>
+                </div>
+              </header>
+
+              <!-- 90-Second Loom Script -->
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <label for="loom-script" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">90-Second Loom Script</label>
+                  <button type="button" class="btn-copy-field inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-primary-container hover:border-primary-accent font-label text-label-sm" data-copy-target="loom-script" data-design-text-token="label-sm">Copy Script</button>
+                </div>
+                <textarea id="loom-script" rows="5" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-md focus:border-primary-accent focus:ring-1 focus:ring-primary-accent resize-none">0:00–0:15 Hook: &#34;Dr. Rice, I audited Ascend Anesthesia&#39;s Thinkific page and spotted 2 conversion leaks costing Platinum ($3,899.99) enrollments.&#34;
+0:15–0:45 Leaks: Show Lorem Ipsum on Contact page + unclear $2,550 Gold-to-Platinum value gap.
+0:45–1:15 Reveal: Switch to Figma Hero Mockup with 24 CME credit badge and side-by-side tier comparison.
+1:15–1:30 CTA: &#34;Happy to send over the Figma file—worth a 10-minute chat Thursday?&#34;</textarea>
+              </div>
+
+              <!-- Cold Email -->
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <label for="cold-email-subject" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Cold Email</label>
+                  <button type="button" class="btn-copy-field inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-low border border-outline-variant text-on-primary-container hover:border-primary-accent font-label text-label-sm" data-copy-target="cold-email-body" data-design-text-token="label-sm">Copy Email</button>
+                </div>
+                <input id="cold-email-subject" type="text" value="Subject: Quick Figma hero mockup for Ascend Anesthesia ($3,899.99 tier)" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-sm focus:border-primary-accent focus:ring-1 focus:ring-primary-accent">
+                <textarea id="cold-email-body" rows="4" class="w-full rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-sm p-md focus:border-primary-accent focus:ring-1 focus:ring-primary-accent resize-none">Hi Dr. Rice — I recorded a 90-second Loom showing how fixing the Contact page placeholder and clarifying the $2,550 Gold vs. Platinum gap on Thinkific can lift workshop bookings. Built a custom Figma hero concept for you here: [Loom Link]. Open to a quick look this week?</textarea>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast-banner" class="hidden fixed bottom-2xl right-2xl z-50 px-lg py-md rounded-md bg-surface-container border border-success text-on-surface flex items-center gap-sm">
+    <span class="material-symbols-outlined text-base text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-text" class="font-label text-label-md" data-design-text-token="label-md">Copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      function showToast(msg) {
+        var toast = document.getElementById('toast-banner');
+        var text = document.getElementById('toast-text');
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 2200);
+      }
+
+      // Leak counter
+      var leakCheckboxes = document.querySelectorAll('.leak-cb');
+      var leaksCounter = document.getElementById('leaks-counter');
+      function updateLeaks() {
+        var checked = 0;
+        leakCheckboxes.forEach(function (cb) { if (cb.checked) checked++; });
+        if (leaksCounter) leaksCounter.textContent = checked + '/' + leakCheckboxes.length + ' active leaks';
+      }
+      leakCheckboxes.forEach(function (cb) { cb.addEventListener('change', updateLeaks); });
+
+      // Copy buttons
+      document.querySelectorAll('.btn-copy-field').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-copy-target');
+          var content = '';
+          if (targetId === 'all-hero') {
+            content = [
+              document.getElementById('copy-headline').value,
+              document.getElementById('copy-subheadline').value,
+              document.getElementById('copy-cta').value,
+              document.getElementById('copy-tiers').value
+            ].join('\n\n');
+          } else {
+            var el = document.getElementById(targetId);
+            content = el ? el.value : '';
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(content).catch(function () {});
+          }
+          showToast('Copied to clipboard');
+        });
+      });
+
+      // Mark Pitch Sent
+      var btnPitch = document.getElementById('btn-mark-pitch-sent');
+      var statusPill = document.getElementById('prospect-status-pill');
+      if (btnPitch) {
+        btnPitch.addEventListener('click', function () {
+          if (statusPill) {
+            statusPill.textContent = 'Pitch Sent • Next FU: +3 Days';
+            statusPill.classList.remove('bg-warning-container', 'text-on-warning-container');
+            statusPill.classList.add('bg-success-container', 'text-on-success-container');
+          }
+          showToast('Pitch marked as sent for Ascend Anesthesia Seminars');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
